@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EcoSort | Smart Recycling</title>
+
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">♻</div>
+
+            <div>
+                <h2>EcoSort</h2>
+                <span>SMART RECYCLING</span>
+            </div>
+        </div>
+
+        <div class="menu-label">WORKSPACE</div>
+
+        <button class="nav-item active" data-section="dashboard">
+            <span>▦</span> Dashboard
+        </button>
+
+        <button class="nav-item" data-section="finder">
+            <span>⌕</span> Recycling Finder
+        </button>
+
+        <button class="nav-item" data-section="ai">
+            <span>✧</span> AI Recognition
+            <span class="new-tag">AI</span>
+        </button>
+
+        <button class="nav-item" data-section="recycle">
+            <span>↻</span> Recycle & Earn
+        </button>
+
+        <div class="menu-label">YOUR IMPACT</div>
+
+        <button class="nav-item" data-section="badges">
+            <span>♙</span> Badge Collection
+        </button>
+
+        <button class="nav-item" data-section="history">
+            <span>◷</span> Recycling History
+        </button>
+
+        <button class="nav-item" data-section="guide">
+            <span>☘</span> Recycling Guide
+        </button>
+
+        <div class="sidebar-bottom">
+
+            <div class="mini-leaf">🌱</div>
+
+            <h3>Small actions.<br>Big impact.</h3>
+
+            <p>
+                Every item recycled is a step toward a greener planet.
+            </p>
+
+            <div class="sidebar-credit">
+                ECOSORT • STUDENT PROJECT
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <div>
+
+                <div class="breadcrumb">
+                    EcoSort / <span id="breadcrumbName">Dashboard</span>
+                </div>
+
+                <h1 id="pageTitle">
+                    Good things grow here.
+                </h1>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="status-pill">
+                    <span></span> SYSTEM ACTIVE
+                </div>
+
+                <div class="avatar">E</div>
+
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD -->
+
+        <section class="page-section active" id="dashboard">
+
+            <div class="welcome-banner">
+
+                <div class="welcome-content">
+
+                    <div class="eyebrow">YOUR ECO JOURNEY</div>
+
+                    <h2>
+                        Make every item<br>count. <span>🌿</span>
+                    </h2>
+
+                    <p>
+                        Discover what can be recycled, earn points,
+                        and build a more sustainable future.
+                    </p>
+
+                    <button class="primary-button"
+                        onclick="showSection('recycle')">
+
+                        Start recycling <span>↗</span>
+
+                    </button>
+
+                </div>
+
+                <div class="welcome-art">
+
+                    <div class="circle circle-one"></div>
+                    <div class="circle circle-two"></div>
+
+                    <div class="plant-art">🌱</div>
+
+                    <div class="floating-leaf leaf-one">🍃</div>
+                    <div class="floating-leaf leaf-two">🌿</div>
+
+                </div>
+
+            </div>
+
+
+            <!-- STATISTICS -->
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">OVERVIEW</span>
+                    <h2>Your environmental impact</h2>
+                </div>
+
+                <span class="live-label">● LIVE DATA</span>
+
+            </div>
+
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Total ECO Points</span>
+                        <span class="stat-icon green">✦</span>
+                    </div>
+
+                    <h3 id="totalPoints">0</h3>
+
+                    <p>Keep earning through recycling</p>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Items Recycled</span>
+                        <span class="stat-icon blue">↻</span>
+                    </div>
+
+                    <h3 id="itemsRecycled">0</h3>
+
+                    <p>Recorded recycling submissions</p>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Badges Earned</span>
+                        <span class="stat-icon orange">♙</span>
+                    </div>
+
+                    <h3 id="badgeTotal">0</h3>
+
+                    <p>Milestones you've unlocked</p>
+
+                </div>
+
+            </div>
+
+
+            <!-- QUICK ACCESS -->
+
+            <div class="dashboard-grid">
+
+                <div class="panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <span class="eyebrow">QUICK ACCESS</span>
+                            <h3>Explore EcoSort</h3>
+                        </div>
+
+                    </div>
+
+
+                    <div class="quick-actions">
+
+                        <button class="quick-action"
+                            onclick="showSection('finder')">
+
+                            <div class="quick-icon">⌕</div>
+
+                            <div>
+                                <strong>Find an item</strong>
+                                <p>Check recycling instructions</p>
+                            </div>
+
+                            <span>↗</span>
+
+                        </button>
+
+
+                        <button class="quick-action"
+                            onclick="showSection('ai')">
+
+                            <div class="quick-icon purple">✧</div>
+
+                            <div>
+                                <strong>Identify with AI</strong>
+                                <p>Recognize an object from a photo</p>
+                            </div>
+
+                            <span>↗</span>
+
+                        </button>
+
+
+                        <button class="quick-action"
+                            onclick="showSection('recycle')">
+
+                            <div class="quick-icon orange">♻</div>
+
+                            <div>
+                                <strong>Earn ECO Points</strong>
+                                <p>Record your recycling</p>
+                            </div>
+
+                            <span>↗</span>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ECO FACT -->
+
+                <div class="panel fact-panel">
+
+                    <span class="eyebrow">
+                        A LITTLE ECO KNOWLEDGE
+                    </span>
+
+                    <div class="fact-icon">🌍</div>
+
+                    <h3>Did you know?</h3>
+
+                    <p id="ecoFact">
+                        Recycling helps reduce landfill waste.
+                    </p>
+
+                    <button class="text-button"
+                        onclick="refreshFact()">
+
+                        Another fact ↗
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- RECENT ACTIVITY -->
+
+            <div class="panel recent-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <span class="eyebrow">ACTIVITY</span>
+                        <h3>Recent recycling</h3>
+                    </div>
+
+                    <button class="text-button"
+                        onclick="showSection('history')">
+
+                        View history ↗
+
+                    </button>
+
+                </div>
+
+                <div id="recentActivity" class="empty-state">
+                    Your recycling activity will appear here.
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RECYCLING FINDER -->
+
+        <section class="page-section" id="finder">
+
+            <div class="intro-card">
+
+                <span class="eyebrow">SMART SEARCH</span>
+
+                <h2>Where does it belong?</h2>
+
+                <p>
+                    Search an item to learn whether it can be recycled
+                    and how to dispose of it.
+                </p>
+
+            </div>
+
+
+            <div class="panel search-panel">
+
+                <label for="itemInput">ITEM NAME</label>
+
+                <div class="search-row">
+
+                    <input
+                        id="itemInput"
+                        type="text"
+                        placeholder="Try plastic bottle, newspaper, battery..."
+                    >
+
+                    <button class="primary-button"
+                        onclick="searchItem()">
+
+                        Search <span>⌕</span>
+
+                    </button>
+
+                </div>
+
+
+                <div id="searchResult"
+                    class="result-box hidden">
+                </div>
+
+
+                <div class="suggestions">
+
+                    <span>Try:</span>
+
+                    <button onclick="searchPreset('plastic bottle')">
+                        Plastic bottle
+                    </button>
+
+                    <button onclick="searchPreset('newspaper')">
+                        Newspaper
+                    </button>
+
+                    <button onclick="searchPreset('battery')">
+                        Battery
+                    </button>
+
+                    <button onclick="searchPreset('glass bottle')">
+                        Glass bottle
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="info-grid">
+
+                <div class="info-tile">
+                    <span>♻</span>
+                    <h3>Check first</h3>
+                    <p>Recycling rules can vary between locations.</p>
+                </div>
+
+                <div class="info-tile">
+                    <span>💧</span>
+                    <h3>Keep it clean</h3>
+                    <p>Empty and rinse containers when appropriate.</p>
+                </div>
+
+                <div class="info-tile">
+                    <span>⚠</span>
+                    <h3>Special waste</h3>
+                    <p>Batteries need designated collection points.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- AI RECOGNITION -->
+
+        <section class="page-section" id="ai">
+
+            <div class="intro-card">
+
+                <span class="eyebrow">AI LAB</span>
+
+                <h2>Let AI take a look.</h2>
+
+                <p>
+                    Upload a photo and let EcoSort's Python AI model
+                    suggest the object's recycling category.
+                </p>
+
+            </div>
+
+
+            <div class="panel ai-panel">
+
+                <div class="upload-area" id="uploadArea">
+
+                    <div class="upload-symbol">✧</div>
+
+                    <h3>Upload an image</h3>
+
+                    <p>Choose a clear photo of one object.</p>
+
+
+                    <input
+                        type="file"
+                        id="imageInput"
+                        accept="image/*"
+                    >
+
+
+                    <label for="imageInput"
+                        class="primary-button">
+
+                        Choose image
+
+                    </label>
+
+
+                    <img
+                        id="imagePreview"
+                        alt="Selected image preview"
+                        class="image-preview hidden"
+                    >
+
+                </div>
+
+
+                <button
+                    class="primary-button full-button"
+                    id="recognizeButton"
+                    onclick="recognizeImage()"
+                    disabled
+                >
+
+                    Analyze image ✧
+
+                </button>
+
+
+                <div
+                    id="aiResult"
+                    class="result-box hidden"
+                >
+                </div>
+
+
+                <div class="notice">
+
+                    <strong>AI note:</strong>
+
+                    EcoSort uses a Python image recognition model.
+                    Its prediction can be wrong.
+
+                    Always check the suggested category before
+                    deciding how to dispose of an item.
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RECYCLE AND EARN -->
+
+        <section class="page-section" id="recycle">
+
+            <div class="intro-card">
+
+                <span class="eyebrow">ECO POINTS</span>
+
+                <h2>Recycle. Record. Earn.</h2>
+
+                <p>
+                    Choose an item from the supported categories
+                    and record a recycling submission.
+                </p>
+
+            </div>
+
+
+            <div class="panel recycle-panel">
+
+
+                <div class="form-group">
+
+                    <label for="recycleItem">
+                        WHAT DID YOU RECYCLE?
+                    </label>
+
+                    <input
+                        id="recycleItem"
+                        type="text"
+                        placeholder="Example: Plastic bottle"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="recycleCategory">
+                        ITEM CATEGORY
+                    </label>
+
+                    <select id="recycleCategory">
+
+                        <option value="">
+                            Choose a category
+                        </option>
+
+                        <option>Plastic</option>
+
+                        <option>Paper & Cardboard</option>
+
+                        <option>Glass</option>
+
+                        <option>Metal</option>
+
+                        <option>Batteries & Special Waste</option>
+
+                        <option>Organic</option>
+
+                        <option>Textiles</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="points-preview">
+
+                    <span>Potential points</span>
+
+                    <strong>5–55 ✦</strong>
+
+                    <small>Points vary by category.</small>
+
+                </div>
+
+
+                <label class="confirm-check">
+
+                    <input
+                        type="checkbox"
+                        id="recycleConfirm"
+                    >
+
+                    <span>
+                        I confirm that I recycled this item
+                        and selected the correct category.
+                    </span>
+
+                </label>
+
+
+                <button
+                    class="primary-button full-button"
+                    onclick="submitRecycle()"
+                >
+
+                    Confirm recycling & earn ✦
+
+                </button>
+
+
+                <div
+                    id="recycleResult"
+                    class="result-box hidden"
+                >
+                </div>
+
+            </div>
+
+
+            <div class="notice">
+
+                EcoSort is a school-project demo.
+                Points are demo rewards and do not verify physical recycling.
+
+            </div>
+
+        </section>
+
+
+        <!-- BADGES -->
+
+        <section class="page-section" id="badges">
+
+            <div class="intro-card">
+
+                <span class="eyebrow">ACHIEVEMENTS</span>
+
+                <h2>Your badge garden.</h2>
+
+                <p>
+                    Every milestone unlocks a new badge.
+                    Keep growing your collection.
+                </p>
+
+            </div>
+
+
+            <div class="badge-summary panel">
+
+                <div class="badge-big">🏆</div>
+
+                <div>
+
+                    <span class="eyebrow">
+                        COLLECTION PROGRESS
+                    </span>
+
+                    <h2>
+                        <span id="badgeProgress">0</span>
+                        badges unlocked
+                    </h2>
+
+                    <p>
+                        Earn more ECO Points to discover new milestones.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div id="badgeGrid" class="badge-grid"></div>
+
+        </section>
+
+
+        <!-- HISTORY -->
+
+        <section class="page-section" id="history">
+
+            <div class="intro-card">
+
+                <span class="eyebrow">YOUR ACTIVITY</span>
+
+                <h2>Every little action.</h2>
+
+                <p>
+                    A record of your EcoSort demo submissions.
+                </p>
+
+            </div>
+
+
+            <div class="panel">
+
+                <div class="panel-heading">
+
+                    <h3>Recycling history</h3>
+
+                    <span class="live-label">
+                        LOCAL DEMO
+                    </span>
+
+                </div>
+
+
+                <div id="historyList" class="history-list">
+                    Loading activity...
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RECYCLING GUIDE -->
+
+        <section class="page-section" id="guide">
+
+            <div class="intro-card">
+
+                <span class="eyebrow">RECYCLING 101</span>
+
+                <h2>Know your materials.</h2>
+
+                <p>
+                    A quick guide to common recycling categories.
+                </p>
+
+            </div>
+
+
+            <div class="guide-grid">
+
+
+                <div class="guide-card">
+
+                    <div class="guide-icon">🧴</div>
+
+                    <h3>Plastic</h3>
+
+                    <p>
+                        Empty and rinse containers.
+                        Check local accepted plastic types.
+                    </p>
+
+                    <span class="guide-chip">
+                        5–10 points
+                    </span>
+
+                </div>
+
+
+                <div class="guide-card">
+
+                    <div class="guide-icon">📦</div>
+
+                    <h3>Paper & Cardboard</h3>
+
+                    <p>
+                        Keep paper dry and flatten cardboard
+                        before collection.
+                    </p>
+
+                    <span class="guide-chip">
+                        10–15 points
+                    </span>
+
+                </div>
+
+
+                <div class="guide-card">
+
+                    <div class="guide-icon">🍾</div>
+
+                    <h3>Glass</h3>
+
+                    <p>
+                        Rinse containers and follow local
+                        glass collection rules.
+                    </p>
+
+                    <span class="guide-chip">
+                        20–25 points
+                    </span>
+
+                </div>
+
+
+                <div class="guide-card">
+
+                    <div class="guide-icon">🥫</div>
+
+                    <h3>Metal</h3>
+
+                    <p>
+                        Empty cans and rinse them when appropriate.
+                    </p>
+
+                    <span class="guide-chip">
+                        35–40 points
+                    </span>
+
+                </div>
+
+
+                <div class="guide-card">
+
+                    <div class="guide-icon">🔋</div>
+
+                    <h3>Batteries & Special Waste</h3>
+
+                    <p>
+                        Use designated collection points.
+                        Never put batteries in regular recycling.
+                    </p>
+
+                    <span class="guide-chip">
+                        50–55 points
+                    </span>
+
+                </div>
+
+
+                <div class="guide-card">
+
+                    <div class="guide-icon">🍃</div>
+
+                    <h3>Organic</h3>
+
+                    <p>
+                        Food scraps and other accepted
+                        biodegradable materials.
+                    </p>
+
+                    <span class="guide-chip">
+                        Organic waste
+                    </span>
+
+                </div>
+
+
+                <div class="guide-card">
+
+                    <div class="guide-icon">👕</div>
+
+                    <h3>Textiles</h3>
+
+                    <p>
+                        Clothing and shoes may be accepted
+                        at designated textile collection points.
+                    </p>
+
+                    <span class="guide-chip">
+                        Textile waste
+                    </span>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            <span>EcoSort © 2026</span>
+
+            <span>Designed for a greener tomorrow 🌿</span>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
